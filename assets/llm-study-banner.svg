@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="264" viewBox="0 0 1040 264" role="img" aria-labelledby="title desc">
+<title id="title">LLM Study</title><desc id="desc">Learning notes and experiments, from fundamentals to AI agents.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0C1427"/><stop offset="1" stop-color="#162746"/></linearGradient>
+  <linearGradient id="accent"><stop stop-color="#58E3E3"/><stop offset="1" stop-color="#A998FF"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#B7CBF7" stroke-opacity=".07"/></pattern>
+</defs>
+<rect x="1" y="1" width="1038" height="262" rx="23" fill="url(#bg)" stroke="#35476A"/>
+<rect x="670" y="18" width="348" height="228" rx="15" fill="url(#grid)"/>
+<path d="M52 203h540" stroke="#35476A"/>
+<rect x="52" y="41" width="8" height="8" rx="2" fill="#58E3E3"/>
+<g font-family="system-ui,Segoe UI,sans-serif">
+  <text x="72" y="50" font-size="17" fill="#9CE7E8" letter-spacing="3" font-weight="700">LEARNING NOTES &amp; EXPERIMENTS</text>
+  <text x="48" y="132" font-size="76" fill="#F6F8FF" font-weight="750" letter-spacing="-2">LLM Study</text>
+  <text x="52" y="174" font-size="26" fill="#C5D2F0">From fundamentals to AI agents</text>
+  <text x="52" y="229" font-size="17" fill="#C5D2F0" letter-spacing="1.1">ML  /  PYTORCH  /  RAG  /  LLMOPS  /  AGENTS</text>
+</g>
+<g fill="none" stroke="url(#accent)" stroke-width="2">
+  <path opacity=".64" d="M708 71h59l56 61h49l55-61h48M708 193h59l56-61m49 0 55 61h48M767 71v122m160-122v122"/>
+  <rect x="823" y="108" width="49" height="49" rx="12" fill="#172948"/>
+  <circle cx="767" cy="71" r="8" fill="#172948"/><circle cx="767" cy="193" r="8" fill="#172948"/>
+  <circle cx="927" cy="71" r="8" fill="#172948"/><circle cx="927" cy="193" r="8" fill="#172948"/>
+  <path d="m837 132 7 7 14-15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
