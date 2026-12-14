@@ -1,57 +1,44 @@
-# 🚀 LLM 학습 Roadmap
+![LLM Study: Learning Notes & Experiments](./assets/llm-study-banner.svg)
 
-> Git & GitHub부터 AI, 머신러닝, 딥러닝, LLM 애플리케이션까지 학습한 내용을 기록하는 저장소입니다.
+# LLM Study · 학습 로드맵
 
----
+Git과 머신러닝 기초부터 **RAG, 파인튜닝, AI Agent**까지. 개념을 정리하고 실습 결과와 시행착오를 기록하는 개인 학습 저장소입니다.
 
-## 📚 학습 목록
+**[최신 TIL 보기](./Today_TIL/2026-12-14.md)** · **[주제별 TIL 목차](./Today_TIL/README.md)** · **[학습 폴더](#학습-폴더)**
 
-| # | 주제 | 폴더 |
-| :-: | :--- | :--- |
-| 1️⃣ | Git & GitHub | [01_Git_GitHub](<./01_Git_GitHub/>) |
-| 2️⃣ | AI Literacy | [02_AI_Literacy](<./02_AI_Literacy/>) |
-| 3️⃣ | NumPy | [03_NumPy](<./03_NumPy/>) |
-| 4️⃣ | 기초 수학 | [04_Math](<./04_Math/>) |
-| 5️⃣ | 머신러닝 | [05_Machine_Learning](<./05_Machine_Learning/>) |
-| 6️⃣ | 딥러닝 | [06_Deep_Learning](<./06_Deep_Learning/>) |
-| 7️⃣ | TIL (Today I Learned) | [Today_TIL](<./Today_TIL/>) |
+## 최신 기록
 
----
+> [!NOTE]
+> **[AI Agent 1장 복습 정리](./Today_TIL/2026-12-14.md) · 2026-12-14**  
+> 도구 호출 제안과 실제 실행의 차이를 살펴보고, 성공한 도구 결과만 근거로 남기는 `cited_sources`를 실습했습니다.
 
-## 📓 TIL 한눈에 보기
+| 추천 글 | 다루는 내용 |
+| :--- | :--- |
+| [LLM 파인튜닝 1~8장 통합](./Today_TIL/2026-11-27.md) | 데이터 준비, SFT, LoRA·QLoRA, DPO, 평가와 서비스 연동 |
+| [RAG 학습 노트 + Context Engineering](./Today_TIL/2026-10-29.md) | 문서 청킹, 임베딩, 검색과 컨텍스트 구성 |
+| [Retriever 비교 및 회고](./Today_TIL/2026-11-14.md) | Naive·Hybrid·Rerank 비교와 검색 설정 선택 |
 
-매일의 학습 기록 **44편**(2026-08-11 ~ 2026-11-14)을 [TIL 목차](<./Today_TIL/README.md>)에서 주제별로 볼 수 있습니다.
+## 학습 로드맵
 
-| 단계 | 주제 | 기간 |
-| :-: | :--- | :--- |
-| 1 | [머신러닝](<./Today_TIL/README.md#phase-1>) | 08/11 ~ 08/18 |
-| 2 | [딥러닝 · PyTorch](<./Today_TIL/README.md#phase-2>) | 08/19 ~ 09/01 |
-| 3 | [Transformer · LLM 기초](<./Today_TIL/README.md#phase-3>) | 09/02 ~ 09/11 |
-| 4 | [LLM 비교 실험 (KANT Project 1)](<./Today_TIL/README.md#phase-4>) | 09/15 ~ 09/16 |
-| 5 | [RAG 파이프라인 · API 안정화](<./Today_TIL/README.md#phase-5>) | 09/23 ~ 09/24 |
-| 6 | [LangChain](<./Today_TIL/README.md#phase-6>) | 09/29 ~ 10/02 |
-| 7 | [분류 모델 · 은행 상담 프로젝트](<./Today_TIL/README.md#phase-7>) | 10/07 ~ 10/13 |
-| 8 | [프롬프트 엔지니어링 (KANT Project 2)](<./Today_TIL/README.md#phase-8>) | 10/23 ~ 10/23 |
-| 9 | [RAG 심화 · Context Engineering](<./Today_TIL/README.md#phase-9>) | 10/26 ~ 10/29 |
-| 10 | [LLMOps (Langfuse · 평가)](<./Today_TIL/README.md#phase-10>) | 10/30 ~ 11/03 |
-| 11 | [KANT Project 3 (Retriever)](<./Today_TIL/README.md#phase-11>) | 11/05 ~ 11/14 |
+| 단계 | 학습 흐름 | 바로가기 |
+| :---: | :--- | :--- |
+| **01** | Git, AI 리터러시, NumPy, 수학 | [기초 자료](#학습-폴더) |
+| **02** | 머신러닝, 딥러닝, PyTorch | [머신러닝](./Today_TIL/README.md#phase-1) · [딥러닝 · PyTorch](./Today_TIL/README.md#phase-2) |
+| **03** | Transformer, LLM API, LangChain | [Transformer · LLM 기초](./Today_TIL/README.md#phase-3) · [LangChain](./Today_TIL/README.md#phase-6) |
+| **04** | RAG, 프롬프트 설계, 모델 평가 | [RAG 심화](./Today_TIL/README.md#phase-9) · [LLMOps](./Today_TIL/README.md#phase-10) |
+| **05** | 파인튜닝과 도구 호출 기반 에이전트 | [파인튜닝](./Today_TIL/README.md#phase-12) · [AI Agent](./Today_TIL/README.md#phase-14) |
 
-📘 부록: [KANT PROJECT 3 통합 가이드](<./Today_TIL/KANT_PROJECT3_통합가이드.md>)
+## 학습 폴더
 
----
+| 폴더 | 내용 |
+| :--- | :--- |
+| [01 · Git & GitHub](./01_Git_GitHub/) | Git과 GitHub 기초 |
+| [02 · AI Literacy](./02_AI_Literacy/) | AI 리터러시 |
+| [03 · NumPy](./03_NumPy/) | NumPy 학습 자료 |
+| [04 · Math](./04_Math/) | AI를 위한 기초 수학 |
+| [05 · Machine Learning](./05_Machine_Learning/) | 머신러닝 개념 |
+| [06 · Deep Learning](./06_Deep_Learning/) | 딥러닝 개념 |
+| [Project 1](<./Project 1/>) | 로컬·클라우드 LLM 비교 실험 |
+| [Today_TIL](./Today_TIL/) | 날짜별 학습 노트와 실습 기록 |
 
-## 🗂 저장소 구조
-
-```text
-LLM_study/
-├── 01_Git_GitHub/          # Git & GitHub
-├── 02_AI_Literacy/         # AI Literacy
-├── 03_NumPy/               # NumPy
-├── 04_Math/                # 기초 수학
-├── 05_Machine_Learning/    # 머신러닝
-├── 06_Deep_Learning/       # 딥러닝
-├── Today_TIL/              # 일일 학습 기록 (TIL) + 통합 가이드
-│   ├── README.md           # TIL 목차
-│   └── images/
-└── Project 1/              # KANT Project 1 기록
-```
+[**TIL 56편 전체 보기**](./Today_TIL/README.md) · 2026-08-11 ~ 2026-12-14
