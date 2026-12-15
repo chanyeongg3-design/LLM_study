@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 484" width="560" height="484" role="img" aria-labelledby="title desc">
+  <title id="title">LangGraph 실행 흐름</title>
+  <desc id="desc">START에서 agent, check 순으로 진행한다. allowed는 tools에서 record로 진행하고 agent로 되돌아간다. 그 외에는 finish를 거쳐 END에서 종료한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l5 3-5 3" fill="none" stroke="#77899f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="active" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l5 3-5 3" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="482" rx="22" fill="#101826" stroke="#324155" stroke-width="2"/>
+  <path d="M22 61h516" stroke="#29394d"/>
+  <text x="28" y="40" fill="#f1f5f9" font-size="22" font-weight="700" font-family="system-ui, Malgun Gothic, sans-serif">LangGraph 실행 흐름</text>
+  <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#77899f" marker-end="url(#arrow)"><path d="M280 108v17"/><path d="M280 174v17"/><path d="M388 252v9q0 9 9 9h29q9 0 9 9v36"/><path d="M435 373v30"/></g>
+    <g stroke="#5eead4" marker-end="url(#active)"><path d="M172 252v9q0 9-9 9h-18q-9 0-9 9v36"/><path d="M136 373v20"/><path d="M48 423H31q-9 0-9-9V159q0-9 9-9h161"/></g>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="227" y="76" width="106" height="32" rx="16" fill="#172435" stroke="#3a5068"/>
+    <rect x="194" y="126" width="172" height="48" rx="12" fill="#1a283a" stroke="#405770"/>
+    <rect x="105" y="192" width="350" height="60" rx="13" fill="#202844" stroke="#a3b2ff"/>
+    <rect x="48" y="316" width="176" height="57" rx="12" fill="#112e34" stroke="#3c9b94"/>
+    <rect x="48" y="394" width="176" height="57" rx="12" fill="#112e34" stroke="#3c9b94"/>
+    <rect x="347" y="316" width="176" height="57" rx="12" fill="#1a283a" stroke="#405770"/>
+    <rect x="389" y="404" width="92" height="38" rx="19" fill="#172435" stroke="#3a5068"/>
+  </g>
+  <rect x="93" y="279" width="86" height="27" rx="13.5" fill="#18383e"/>
+  <rect x="377" y="279" width="116" height="27" rx="13.5" fill="#263347"/>
+  <g text-anchor="middle" font-family="system-ui, Malgun Gothic, sans-serif">
+    <g fill="#e7eef8" font-size="18" font-weight="700">
+      <text x="280" y="98">START</text><text x="280" y="156" font-size="21">agent</text><text x="280" y="216" font-size="22">check</text>
+      <text x="136" y="339">tools</text><text x="136" y="417">record</text><text x="435" y="339">finish</text><text x="435" y="429">END</text>
+    </g>
+    <g font-size="17" font-weight="500">
+      <text x="280" y="239" fill="#d7deff">권한 · 한도 · 반복 검사</text>
+      <text x="136" y="299" fill="#99f6e4">allowed</text><text x="435" y="299" fill="#dde7f5">그 외 모두</text>
+      <text x="136" y="361" fill="#b3e4df">도구 실행</text><text x="136" y="439" fill="#b3e4df">근거 추출</text><text x="435" y="361" fill="#b8c8db">마무리</text>
+    </g>
+  </g>
+</svg>
