@@ -1,0 +1,74 @@
+# [TIL] AWS EC2에서 Docker 컨테이너 실행 및 재현성 검증 (3장)
+
+## 1. 전체 흐름 한눈에 보기 (로컬 PC → AWS EC2)
+
+```mermaid
+flowchart LR
+    subgraph PC["내 PC (Windows PowerShell)"]
+        A["Docker Desktop<br/>kant-travel:practice (linux/amd64)<br/>127.0.0.1:18082 → 8000<br/>--rm (중지 시 자동 삭제)"]
+    end
+
+    subgraph TRANSFER["안전한 전송 (SSM)"]
+        B["원본 ZIP (10,162 B)<br/>Base64 인코딩 → 붙여넣기<br/>sha256sum -c 무결성 검증<br/>umask 022 (755/644 권한)"]
+    end
+
+    subgraph EC2["AWS EC2 (ap-northeast-2)"]
+        C["SSM Session Manager (sh-5.2$)<br/>SSH / 22번 포트 미사용<br/>127.0.0.1:18083 → 8000<br/>--rm 제외 (로그·상태 보존)"]
+    end
+
+    A --> B --> C
+```
+
+### 핵심 개념 정리
+1. **Docker 이미지 vs 컨테이너 (불변 설계도와 실행 단위)**
+   - **이미지(`kant-travel:practice`)**: 소스 코드와 의존성(`requirements.txt`)이 고정된 불변 스냅샷(`.Image` ID 동일). 내 PC와 EC2(`x86_64`) 환경을 맞추기 위해 `--platform linux/amd64`로 빌드한다.
+   - **컨테이너(`kant-travel-practice`)**: 이미지를 기반으로 실행되는 독립 프로세스. 같은 이미지로 `docker run`을 두 번 실행하면 **이미지 ID는 같지만 컨테이너 ID(`.Id`)와 요청 추적 ID(`X-Request-ID`)는 서로 다르다.**
+   - **`--rm` 옵션의 차이**:
+     - PC 테스트(1~2강): `--rm`을 붙여 중지 시 자동 정리.
+     - EC2 운영·검증(3~4강): `--rm`을 빼고 실행해 `docker stop` 후에도 `Exited` 상태와 로그를 유지하고, 같은 컨테이너를 `docker start`로 재시작할 수 있게 한다.
+
+2. **SSH 없이 안전하게 소스 옮기기 & 비루트 권한(`umask 022`)**
+   - 22번 포트(SSH)나 키 페어 없이 **SSM Session Manager(IAM 인증)**만 사용해 접속한다.
+   - 원본 ZIP(`10,162` 바이트)을 Base64로 인코딩해 전송한 뒤 **`sha256sum -c`**로 1비트 손상도 없는 무결성을 검증했다.
+   - `Dockerfile`이 보안을 위해 `root`가 아닌 **`USER 10001:10001`**로 실행되므로, 압축 해제 시 반드시 **`umask 022`**(디렉터리 `755` / 파일 `644`)를 적용해야 컨테이너가 `app/service.py`를 읽을 때 `PermissionError`가 나지 않는다.
+
+3. **최소 노출 네트워크 바인딩 & 엔드포인트 분리**
+   - `-p 127.0.0.1:18083:8000`으로 루프백 인터페이스에만 바인딩해 외부 인터넷(`0.0.0.0`) 노출을 차단한다.
+   - **`GET /readyz`**: 멱등한 상태 확인 요청이므로 `--retry`로 컨테이너 기동 직후 일시적 오류를 흡수한다.
+   - **`POST /ask`**: 실제 출장 판정 업무 요청이므로 중복 처리를 막기 위해 자동 재시도를 금지한다.
+
+---
+
+## 2. 컨테이너 생명주기 및 장애 진단 (시점 A → B → C)
+
+```mermaid
+flowchart LR
+    A["시점 A: 정상 실행<br/>Status: Running<br/>POST /ask → HTTP 200<br/>X-Request-ID(A) ↔ trace_id"]
+    B["시점 B: 컨테이너 중지<br/>Status: Exited (18083 닫힘)<br/>POST /ask → HTTP 000 / exit 7<br/>앱 로그 미증가 (프로세스 장애)"]
+    C["시점 C: 동일 컨테이너 재시작<br/>Status: Running (동일 .Id)<br/>/readyz 200 → /ask 200<br/>이전(A) + 새(C) 로그 모두 추적"]
+
+    A -->|"docker stop"| B
+    B -->|"docker start"| C
+```
+
+| 시점 | 컨테이너 상태 | 요청 결과 (`POST /ask`) | 로그 및 진단 의미 |
+|---|---|---|---|
+| **시점 A (정상)** | `Running` (`.Id` 생성) | `HTTP 200 OK` + `X-Request-ID (A)` | 응답 헤더 `X-Request-ID`와 컨테이너 로그 `trace_id`가 1:1 일치 |
+| **시점 B (중지)** | `Exited` (`docker stop`, `18083` 닫힘) | **`HTTP 000` / `curl exit = 7`** | 앱 로그 미증가 → 코드 버그가 아닌 **컨테이너·포트 레벨 장애**로 즉시 판별 |
+| **시점 C (복구)** | `Running` (`docker start`, **동일 `.Id`**) | `/readyz` 200 → `POST /ask` 200 | `.State.StartedAt`만 갱신, 이전 로그(A)와 새 로그(C) 모두 추적 가능 |
+
+---
+
+## 3. 오늘 겪은 트러블슈팅 & 해결
+
+1. **원본 ZIP 경로 오류 (`Resolve-Path` PathNotFound)**
+   - **원인**: 압축이 풀린 폴더(`KANT-Travel-Local-Practice`) 안에서 `.\KANT-Travel-Local-Practice.zip`을 찾으려 해서 발생.
+   - **해결**: 실제 원본 ZIP이 위치한 `Downloads` 폴더의 전체 경로를 지정해 SHA-256 검증 및 Base64 패킷 생성 완료.
+2. **로컬 PowerShell(가 창)과 EC2 SSM 리눅스 셸(나 창) 혼동**
+   - **원인**: PowerShell 스크립트를 EC2 리눅스 셸(`sh-5.2$`)에 붙여넣어 문법 오류가 나거나, EC2용 `sudo docker` 명령을 Windows PowerShell(`PS C:\...>`)에 입력해 실행 불가.
+   - **해결**: 프롬프트(`PS C:\...>` = 내 PC / `sh-5.2$` = EC2 리눅스)를 먼저 확인하는 습관을 들이고, 각 환경에 맞는 명령을 실행해 해결.
+
+---
+
+## 4. 한 줄 회고
+> 같은 소스 코드와 `Dockerfile`을 아키텍처(`linux/amd64`), 파일 권한(`umask 022`), SHA-256 해시로 검증해 옮기면 **"내 PC에서 된 것이 클라우드 EC2에서도 똑같이 동작한다"**는 컨테이너의 재현성과, `HTTP 000 / exit 7`·`trace_id`로 장애 원인을 분리 진단하는 실전 감각을 익혔다.
